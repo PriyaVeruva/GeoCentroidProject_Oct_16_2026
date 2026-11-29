@@ -82,21 +82,33 @@ export default function ServiceDetail() {
           <h2 className="section-title" style={{ marginBottom: 24 }}>{service.capabilitiesTitle}</h2>
           <div className={`cap-grid cap-count-${service.capabilities.length}`}>
             {service.capabilities.map((item) => {
+              const iconOnly = Boolean((item.iconImage || item.icon) && !item.image)
               const body = (
                 <>
-                  <img src={item.image} alt="" />
+                  {iconOnly ? (
+                    <span className="cap-icon" aria-hidden="true">
+                      {item.iconImage ? (
+                        <img src={item.iconImage} alt="" />
+                      ) : (
+                        <Icon name={item.icon} size={26} />
+                      )}
+                    </span>
+                  ) : (
+                    <img src={item.image} alt="" />
+                  )}
                   <div>
-                    <small>{item.n}</small>
+                    {iconOnly ? null : <small>{item.n}</small>}
                     <h3>{item.title}</h3>
                     <p>{item.text}</p>
                     {item.to ? <span className="link-arrow">View service →</span> : null}
                   </div>
                 </>
               )
+              const className = iconOnly ? 'cap-card cap-card-icon' : 'cap-card'
               return item.to ? (
-                <Link className="cap-card" to={item.to} key={item.title}>{body}</Link>
+                <Link className={className} to={item.to} key={item.title}>{body}</Link>
               ) : (
-                <article className="cap-card" key={item.title}>{body}</article>
+                <article className={className} key={item.title}>{body}</article>
               )
             })}
           </div>

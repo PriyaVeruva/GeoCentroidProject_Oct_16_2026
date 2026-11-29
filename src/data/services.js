@@ -347,7 +347,7 @@ export const serviceOverview = [
   },
   {
     title: 'Geospatial',
-    text: 'Mapping, photogrammetry, ortho processing, utility and UAV surveys.',
+    text: 'GIS, mapping, photogrammetry, ortho processing, utility and UAV surveys.',
     to: '/services/geospatial',
   },
   {

@@ -15,7 +15,7 @@ const solutionMeta = {
     image: '/images/capabilities/home-cad.png',
   },
   Geospatial: {
-    text: 'Mapping, photogrammetry, ortho processing, utility and UAV surveys.',
+    text: 'GIS, mapping, photogrammetry, ortho processing, utility and UAV surveys.',
     image: '/images/capabilities/home-geospatial.png',
   },
   'Digital Twin': {

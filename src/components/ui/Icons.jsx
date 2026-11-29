@@ -95,6 +95,40 @@ export function Icon({ name, size = 22 }) {
         <path d="M8 18v3M16 18v3" />
       </>
     ),
+    gisMap: (
+      <>
+        <path d="M4 7.5 9 6l6 2 5-1.5V17l-5 1.5-6-2-5 1.5V7.5Z" />
+        <path d="M9 6v11M15 8v10.5" />
+        <path d="M12 11.2s2.4-1.8 2.4-3.4a2.4 2.4 0 1 0-4.8 0c0 1.6 2.4 3.4 2.4 3.4Z" />
+        <circle cx="12" cy="7.8" r="0.7" />
+      </>
+    ),
+    database: (
+      <>
+        <ellipse cx="11" cy="6" rx="6.5" ry="2.3" />
+        <path d="M4.5 6v11.5c0 1.2 2.9 2.2 6.5 2.2s6.5-1 6.5-2.2V6" />
+        <path d="M4.5 11.5c0 1.2 2.9 2.2 6.5 2.2s6.5-1 6.5-2.2" />
+        <circle cx="18" cy="17" r="3.4" />
+        <circle cx="18" cy="17" r="1.1" />
+        <path d="M18 13.8v1.1M18 19.1v1.1M14.8 17h1.1M20.1 17h1.1" />
+      </>
+    ),
+    dashboard: (
+      <>
+        <rect x="3" y="4" width="18" height="13" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+        <path d="M7 14v-3M11 14V8M15 14v-5" />
+      </>
+    ),
+    satellite: (
+      <>
+        <rect x="10" y="10" width="4" height="4" rx="0.6" transform="rotate(45 12 12)" />
+        <path d="M8.6 8.6 6 6M15.4 15.4 18 18" />
+        <rect x="2.8" y="8.4" width="5.4" height="3.2" rx="0.4" transform="rotate(-45 5.5 10)" />
+        <rect x="15.8" y="12.4" width="5.4" height="3.2" rx="0.4" transform="rotate(-45 18.5 14)" />
+        <path d="M13.6 13.6 15 18" />
+      </>
+    ),
   }
 
   return (

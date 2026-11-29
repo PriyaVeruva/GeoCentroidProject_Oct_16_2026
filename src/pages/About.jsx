@@ -219,7 +219,7 @@ export default function About() {
       </section>
 
       <CtaBanner
-        title="Your Partner in Geospatial and Digital Engineering"
+        title="Your Trusted Partner in Engineering and Digital Transformation"
         text="Whether you’re planning a new project or looking to optimise existing assets, we’re here to turn complex data into meaningful results."
         action="Request a Quote"
       />

@@ -20,7 +20,7 @@ export function whyIcon(title = '') {
   if (/(industrial|factory|plant|shutdown|industry focus)/.test(t)) return 'factory'
   if (/(corridor|highway|urban|transport)/.test(t)) return 'transport'
   if (/(operation|process|production fit|repetitive)/.test(t)) return 'gear'
-  if (/(flexib|enablement|adopt|team|expert|experience|coaching)/.test(t)) return 'users'
+  if (/(scale|scalable|flexib|enablement|adopt|team|expert|experience|coaching)/.test(t)) return 'users'
   if (t.includes('support')) return 'users'
   if (t.includes('domain')) return 'cube'
   return 'cube'

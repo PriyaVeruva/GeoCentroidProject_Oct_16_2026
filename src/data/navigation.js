@@ -46,6 +46,7 @@ export const megaMenu = [
     icon: 'pin',
     to: '/services/geospatial',
     items: [
+      { label: 'GIS', to: '/services/gis' },
       { label: 'UAV Mapping', to: '/services/uav-drone-mapping' },
       { label: 'Mobile Mapping', to: '/services/mobile-mapping' },
       { label: 'Photogrammetry', to: '/services/photogrammetry' },
