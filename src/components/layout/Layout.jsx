@@ -28,7 +28,7 @@ const descriptions = {
   '/services': 'Architectural, structural and MEPF BIM, Scan to BIM, CAD, geospatial, digital twin and IT services.',
   '/industries': 'Digital engineering for infrastructure, construction, energy, oil and gas, manufacturing and heritage.',
   '/projects': 'Selected GeoCentroid projects in BIM, mapping, plant survey and digital twins.',
-  '/insights': 'Practical writing on Scan to BIM, LOD and digital twin delivery.',
+  '/insights': 'Events, awards, articles and life at GeoCentroid in BIM, geospatial and digital engineering.',
   '/contact': 'Contact GeoCentroid in Bengaluru for BIM, CAD and geospatial project enquiries.',
   '/quote': 'Request a quote for BIM, Scan to BIM, CAD engineering or geospatial work.',
 }

@@ -36,6 +36,12 @@ export function Icon({ name, size = 22 }) {
     menu: <path d="M4 7h16M4 12h16M4 17h16" />,
     close: <path d="M6 6l12 12M18 6 6 18" />,
     arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+    play: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M10 8.8v6.4L16 12 10 8.8Z" fill="currentColor" stroke="none" />
+      </>
+    ),
     check: <path d="M5 12.5 9.5 17 19 7.5" />,
     linkedin: <path d="M6 9v10M6 5.5v.5M11 19V12a3 3 0 0 1 6 0v7" />,
     youtube: <><rect x="3" y="6" width="18" height="12" rx="3" /><path d="m10 9 6 3-6 3V9Z" /></>,
