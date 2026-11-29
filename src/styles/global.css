@@ -230,14 +230,20 @@ ul {
 .cta-banner .row {
   display: flex;
   justify-content: space-between;
-  gap: 24px;
   align-items: center;
+  gap: 40px;
+}
+
+.cta-banner .row > div:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .cta-banner h2 {
   font-size: clamp(24px, 3vw, 34px);
-  max-width: 16ch;
-  line-height: 1.2;
+  max-width: 24em;
+  line-height: 1.22;
+  text-wrap: balance;
 }
 
 .cta-banner p {
@@ -249,9 +255,11 @@ ul {
 .cta-actions {
   display: flex;
   flex-wrap: wrap;
+  flex: 0 0 auto;
   gap: 12px;
   align-items: center;
   justify-content: flex-end;
+  align-self: center;
 }
 
 .form-card {
@@ -386,6 +394,10 @@ ul {
 
   .cta-banner h2 {
     max-width: none;
+  }
+
+  .cta-banner h2 br {
+    display: none;
   }
 }
 
