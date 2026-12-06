@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 import { megaMenu, navLinks } from '../../data/navigation.js'
+import { projects } from '../../data/projects.js'
 import { searchServices } from '../../data/searchServices.js'
 import { Icon, Logo } from '../ui/Icons.jsx'
 import Button from '../ui/Button.jsx'
@@ -12,7 +13,8 @@ const darkHeroRoutes = ['/', '/about', '/industries', '/projects', '/insights', 
 export default function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const isDark = darkHeroRoutes.includes(pathname) || /^\/services\/[^/]+$/.test(pathname)
+  const caseStudy = projects.some((item) => item.caseStudy && pathname === `/projects/${item.slug}`)
+  const isDark = darkHeroRoutes.includes(pathname) || /^\/services\/[^/]+$/.test(pathname) || caseStudy
   const [open, setOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')

@@ -26,6 +26,7 @@ function caps(list) {
     image: item.iconImage ? undefined : item.icon ? item.image : item.image || imgs[i % imgs.length],
     icon: item.icon,
     iconImage: item.iconImage,
+    imageFit: item.imageFit,
     title: item.title,
     text: item.text,
     to: item.to,
@@ -264,10 +265,10 @@ export const extraServices = {
     cta: 'Discuss Scan to CAD',
     capabilitiesTitle: 'Our Scan to CAD Capabilities',
     capabilities: [
-      { title: 'Point cloud to CAD', text: 'Registered scans converted into clean 2D and 3D CAD.', image: '/images/image13.jpeg' },
-      { title: 'As-built plans and sections', text: 'Measured drawings that match existing conditions.', image: '/images/image10.jpeg' },
-      { title: '3D CAD models', text: 'Solids and intelligent geometry for design and fabrication.', image: '/images/image7.jpeg' },
-      { title: 'Layered, standards-compliant files', text: 'CAD structured to your layer, title-block and naming rules.', image: '/images/image26.jpeg' },
+      { title: 'Point cloud to CAD', text: 'Registered scans converted into clean 2D and 3D CAD.', image: '/images/capabilities/scan-to-cad-01.png', imageFit: 'contain' },
+      { title: 'As-built plans and sections', text: 'Measured drawings that match existing conditions.', image: '/images/capabilities/scan-to-cad-02.png', imageFit: 'contain' },
+      { title: '3D CAD models', text: 'Solids and intelligent geometry for design and fabrication.', image: '/images/capabilities/scan-to-cad-03.png', imageFit: 'contain' },
+      { title: 'Layered, standards-compliant files', text: 'CAD structured to your layer, title-block and naming rules.', image: '/images/image26.jpeg', imageFit: 'banner' },
     ],
     elementsTitle: 'What We Convert',
     elements: [

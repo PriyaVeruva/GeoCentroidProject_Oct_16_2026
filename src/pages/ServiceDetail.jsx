@@ -83,6 +83,7 @@ export default function ServiceDetail() {
           <div className={`cap-grid cap-count-${service.capabilities.length}`}>
             {service.capabilities.map((item) => {
               const iconOnly = Boolean((item.iconImage || item.icon) && !item.image)
+              const wideImage = item.imageFit === 'contain' || item.imageFit === 'banner'
               const body = (
                 <>
                   {iconOnly ? (
@@ -94,7 +95,7 @@ export default function ServiceDetail() {
                       )}
                     </span>
                   ) : (
-                    <img src={item.image} alt="" />
+                    <img className={item.imageFit === 'contain' ? 'cap-img-contain' : undefined} src={item.image} alt="" />
                   )}
                   <div>
                     {iconOnly ? null : <small>{item.n}</small>}
@@ -104,7 +105,7 @@ export default function ServiceDetail() {
                   </div>
                 </>
               )
-              const className = iconOnly ? 'cap-card cap-card-icon' : 'cap-card'
+              const className = iconOnly ? 'cap-card cap-card-icon' : wideImage ? 'cap-card cap-card-wide' : 'cap-card'
               return item.to ? (
                 <Link className={className} to={item.to} key={item.title}>{body}</Link>
               ) : (
