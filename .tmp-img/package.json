@@ -1,0 +1,6 @@
+{
+  "description": "",
+  "dependencies": {
+    "jimp": "^0.22.12"
+  }
+}

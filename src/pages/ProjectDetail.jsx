@@ -56,7 +56,7 @@ function CaseStudy({ project }) {
           </header>
         ) : study.overlay ? (
           <header className="case-banner is-overlay">
-            <img src={project.image} alt="" />
+            <img src={study.banner || project.image} alt="" />
             <div className="case-banner-copy">
               <p className="breadcrumb">
                 <Link to="/">Home</Link> / <Link to="/projects">Projects</Link> / <span>{project.title}</span>
@@ -147,9 +147,9 @@ function CaseStudy({ project }) {
           </div>
         </section>
 
-        <section className="case-block case-block-soft case-block-last">
+        <section className={`case-block case-block-soft${study.deliverables || study.results ? '' : ' case-block-last'}`}>
           <div className="container">
-            <p className="eyebrow">Project Approach</p>
+            <p className="eyebrow">Workflow</p>
             <h2>Scan-to-BIM Workflow</h2>
             <ol className="case-workflow">
               {study.workflow.map((step) => (
@@ -162,6 +162,64 @@ function CaseStudy({ project }) {
             </ol>
           </div>
         </section>
+
+        {(study.deliverables || study.benefits || study.results) && (
+          <section className="case-block case-block-last case-outcomes-block">
+            <div className={`container case-outcomes${study.benefits ? ' is-triple' : ''}`}>
+              {study.deliverables && (
+                <article className="case-outcome-panel">
+                  <p className="eyebrow">Deliverables</p>
+                  <h2>What we delivered</h2>
+                  <ul className={`case-deliverable-grid${study.deliverables.length <= 3 ? ' is-stack' : ''}`}>
+                    {study.deliverables.map((item, i) => (
+                      <li key={item}>
+                        <span className="case-tick" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                        <p>{item}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+              {study.benefits && (
+                <article className="case-outcome-panel is-soft">
+                  <p className="eyebrow">Benefits</p>
+                  <h2>Why it matters</h2>
+                  <ul className="case-result-list is-light">
+                    {study.benefits.map((item) => (
+                      <li key={item}>
+                        <span className="case-tick-icon" aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2.5 7.2 5.4 10.1 11.5 3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <p>{item}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+              {study.results && (
+                <article className="case-outcome-panel is-emphasis">
+                  <p className="eyebrow">Results</p>
+                  <h2>Project Outcomes</h2>
+                  {study.resultsIntro && <p className="case-outcomes-intro">{study.resultsIntro}</p>}
+                  <ul className="case-result-list">
+                    {study.results.map((item) => (
+                      <li key={item}>
+                        <span className="case-tick-icon" aria-hidden="true">
+                          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                            <path d="M2.5 7.2 5.4 10.1 11.5 3.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                          </svg>
+                        </span>
+                        <p>{item}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+            </div>
+          </section>
+        )}
       </article>
       <CtaBanner
         title="Let’s Build Something Together"

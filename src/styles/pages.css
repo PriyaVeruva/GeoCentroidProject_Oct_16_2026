@@ -637,6 +637,14 @@ a.media-card:hover {
   height: 170px;
   width: 100%;
   object-fit: cover;
+  object-position: center;
+  background: #0b1220;
+}
+
+.media-card img.is-contain {
+  object-fit: contain;
+  object-position: center;
+  padding: 8px;
 }
 
 .media-card div {
@@ -1975,9 +1983,6 @@ a.insights-article-card:hover,
 .case-banner img {
   width: 100%;
   height: auto;
-  max-height: 460px;
-  object-fit: cover;
-  object-position: center;
   display: block;
 }
 
@@ -2403,6 +2408,156 @@ a.insights-article-card:hover,
   margin-bottom: 14px;
 }
 
+.case-outcomes-block {
+  background: linear-gradient(180deg, #f7fafd 0%, #fff 100%);
+}
+
+.case-outcomes {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.case-outcomes.is-triple {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.case-outcome-panel {
+  min-width: 0;
+  padding: 32px 28px 28px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgba(10, 31, 68, 0.05);
+}
+
+.case-outcome-panel h2 {
+  margin: 10px 0 22px;
+}
+
+.case-outcome-panel.is-soft {
+  background: var(--bg-soft);
+}
+
+.case-outcome-panel.is-emphasis {
+  background: var(--navy-800);
+  border-color: transparent;
+  box-shadow: 0 18px 40px rgba(7, 22, 39, 0.22);
+}
+
+.case-outcome-panel.is-emphasis .eyebrow {
+  color: #8cbcff;
+}
+
+.case-outcome-panel.is-emphasis .eyebrow::before {
+  background: #8cbcff;
+}
+
+.case-outcome-panel.is-emphasis h2 {
+  color: #fff;
+}
+
+.case-outcomes-intro {
+  margin: 0 0 22px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.case-deliverable-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.case-deliverable-grid.is-stack,
+.case-outcomes.is-triple .case-deliverable-grid {
+  grid-template-columns: 1fr;
+}
+
+.case-deliverable-grid.is-stack li {
+  min-height: 0;
+}
+
+.case-deliverable-grid li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 88px;
+  padding: 14px 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-soft);
+}
+
+.case-tick {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(29, 110, 245, 0.12);
+  color: var(--blue-500);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.case-deliverable-grid p {
+  margin: 6px 0 0;
+  color: var(--navy-800);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.case-result-list {
+  display: grid;
+  gap: 10px;
+}
+
+.case-result-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.case-tick-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--blue-500);
+  color: #fff;
+}
+
+.case-result-list p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.case-result-list.is-light li {
+  background: #fff;
+  border-color: var(--border);
+}
+
+.case-result-list.is-light p {
+  color: var(--navy-800);
+  font-weight: 600;
+  font-size: 14px;
+}
+
 @media (max-width: 980px) {
   .case-hero {
     grid-template-columns: 1fr;
@@ -2422,8 +2577,7 @@ a.insights-article-card:hover,
   }
 
   .case-banner img {
-    height: 240px;
-    object-position: left center;
+    height: auto;
   }
 
   .case-banner.is-overlay img {
@@ -2455,7 +2609,9 @@ a.insights-article-card:hover,
     display: none;
   }
 
-  .case-overview {
+  .case-overview,
+  .case-outcomes,
+  .case-outcomes.is-triple {
     grid-template-columns: 1fr;
     gap: 20px;
   }
@@ -2474,6 +2630,14 @@ a.insights-article-card:hover,
   }
 
   .case-challenges {
+    grid-template-columns: 1fr;
+  }
+
+  .case-outcome-panel {
+    padding: 24px 18px 20px;
+  }
+
+  .case-deliverable-grid {
     grid-template-columns: 1fr;
   }
 }
