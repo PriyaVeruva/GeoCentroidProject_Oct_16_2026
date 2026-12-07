@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { projects } from '../data/projects.js'
 import Button from '../components/ui/Button.jsx'
@@ -35,79 +34,6 @@ function FactIcon({ name }) {
       <rect x="3" y="4" width="18" height="13" rx="2" />
       <path d="M8 21h8M12 17v4" />
     </svg>
-  )
-}
-
-function RailButton({ direction, label, onClick }) {
-  return (
-    <button type="button" className="card-rail-btn" aria-label={label} onClick={onClick}>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {direction === 'prev' ? <path d="M15 6 9 12l6 6" /> : <path d="m9 6 6 6-6 6" />}
-      </svg>
-    </button>
-  )
-}
-
-function CardRail({ eyebrow, title, label, trackClass, visible = 3, children }) {
-  const scroller = useRef(null)
-  const drag = useRef({ active: false, startX: 0, scroll: 0, moved: false })
-  const [dragging, setDragging] = useState(false)
-
-  function move(dir) {
-    const el = scroller.current
-    if (!el) return
-    const cards = [...el.children]
-    const page = Math.max(1, Number(visible) || 1)
-    const current = cards.findIndex((card) => card.offsetLeft >= el.scrollLeft - 4)
-    const start = Math.max(0, current < 0 ? 0 : current)
-    const pageStart = Math.floor(start / page) * page
-    const next = Math.min(Math.max(0, cards.length - page), pageStart + dir * page)
-    el.scrollTo({ left: cards[next]?.offsetLeft || 0, behavior: 'smooth' })
-  }
-
-  function onPointerDown(event) {
-    if (event.pointerType !== 'mouse' || event.button !== 0) return
-    const el = scroller.current
-    drag.current = { active: true, startX: event.clientX, scroll: el.scrollLeft, moved: false }
-    setDragging(true)
-    el.setPointerCapture(event.pointerId)
-  }
-
-  function onPointerMove(event) {
-    if (!drag.current.active) return
-    const dx = event.clientX - drag.current.startX
-    if (Math.abs(dx) > 4) drag.current.moved = true
-    scroller.current.scrollLeft = drag.current.scroll - dx
-  }
-
-  function onPointerUp() {
-    drag.current.active = false
-    setDragging(false)
-  }
-
-  return (
-    <div className={`card-rail rail-visible-${visible}`}>
-      <div className="case-section-head">
-        <div>
-          <p className="eyebrow">{eyebrow}</p>
-          <h2>{title}</h2>
-        </div>
-        <div className="card-rail-nav">
-          <RailButton direction="prev" label={`Show previous ${label}`} onClick={() => move(-1)} />
-          <RailButton direction="next" label={`Show next ${label}`} onClick={() => move(1)} />
-        </div>
-      </div>
-      <div
-        className={`card-rail-track ${trackClass || ''}${dragging ? ' is-dragging' : ''}`}
-        ref={scroller}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
-      >
-        {children}
-      </div>
-    </div>
   )
 }
 
@@ -185,17 +111,21 @@ function CaseStudy({ project }) {
 
         <section className="case-block case-block-soft">
           <div className="container">
-            <CardRail eyebrow="Challenge" title="Project Challenges" label="challenges" trackClass="case-challenges" visible={2}>
+            <div className="case-section-head">
+              <div>
+                <p className="eyebrow">Challenge</p>
+                <h2>Project Challenges</h2>
+              </div>
+            </div>
+            <div className="case-challenges">
               {study.challenges.map((item) => (
                 <article key={item.n}>
                   <span>{item.n}</span>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.text}</p>
-                  </div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
                 </article>
               ))}
-            </CardRail>
+            </div>
           </div>
         </section>
 
